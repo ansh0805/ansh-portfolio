@@ -1,439 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Ansh Lakkad Portfolio</title>
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Smooth Scroll -->
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ansh Lakkad | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#08081a;color:#e8e8ff;font:17px/1.65 Outfit,sans-serif;overflow-x:hidden}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:center;padding:.9rem;background:#08081a}
+a{color:inherit;text-decoration:none}
+section,header{max-width:1050px;margin:auto;padding:5rem 1.25rem;scroll-margin-top:3rem}
+header{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.2rem}
+h1{font-size:clamp(3.5rem,13vw,8.5rem);font-weight:800;line-height:.95;background:linear-gradient(90deg,#ff8a3d,#ff4d8d,#8b5cff,#35d0ff,#ff8a3d);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:300%}}
+h2{font-size:2.4rem;margin-bottom:1.5rem}
+.btn,button{font:600 1rem Outfit,sans-serif;color:#fff;background:#ffffff14;border:1px solid #ffffff33;border-radius:99px;padding:.7rem 1.4rem;display:inline-block;cursor:pointer;transition:transform .2s}
+.btn:hover,button:hover{transform:translateY(-4px)}
+.main{background:linear-gradient(90deg,#8b5cff,#ff4d8d)}
+.row{display:flex;flex-wrap:wrap;gap:.8rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem}
+details{border:1px solid #ffffff33;border-top:6px solid var(--c);border-radius:24px;padding:1.5rem}
+summary{cursor:pointer;font-size:1.5rem;font-weight:800}
+details p,details ul{margin-top:1rem;animation:pop .5s}
+ul{padding-left:1.2rem}
+@keyframes pop{from{opacity:0;transform:translateY(-15px)}}
+</style>
 </head>
-
-<body class="bg-black text-white overflow-x-hidden min-h-screen">
-
-    <!-- Background Blur -->
-    <div class="fixed inset-0 -z-10 overflow-hidden">
-        <div
-            class="absolute top-0 left-0 w-[500px] h-[500px] bg-yellow-400/10 blur-[140px] rounded-full">
-        </div>
-
-        <div
-            class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-yellow-400/10 blur-[140px] rounded-full">
-        </div>
-    </div>
-
-    <!-- Navbar -->
-    <header class="fixed top-0 left-0 w-full z-50 px-6 pt-5">
-
-        <div
-            class="max-w-7xl mx-auto border border-yellow-400/20 bg-black/70 backdrop-blur-xl rounded-full px-8 py-5 flex items-center justify-between">
-
-            <h1 class="text-yellow-400 font-black text-xl">
-                ANSH LAKKAD
-            </h1>
-
-            <nav class="hidden md:flex items-center gap-10 text-sm text-zinc-400 uppercase">
-
-                <a href="#home" class="hover:text-yellow-400 transition">
-                    Home
-                </a>
-
-                <a href="#about" class="hover:text-yellow-400 transition">
-                    About
-                </a>
-
-                <a href="#skills" class="hover:text-yellow-400 transition">
-                    Skills
-                </a>
-
-                <a href="#projects" class="hover:text-yellow-400 transition">
-                    Projects
-                </a>
-
-                <a href="#contact" class="hover:text-yellow-400 transition">
-                    Contact
-                </a>
-
-            </nav>
-
-        </div>
-
-    </header>
-
-    <!-- Hero Section -->
-    <section id="home" class="min-h-screen flex items-center px-6 pt-32">
-
-        <div class="max-w-5xl mx-auto text-center">
-
-            <p class="text-yellow-400 uppercase tracking-[0.3em] mb-6">
-                Frontend Developer • UI/UX Designer
-            </p>
-
-            <h1 class="text-5xl md:text-7xl font-black leading-tight mb-8">
-                Building Premium
-                <br />
-                Digital Experiences
-            </h1>
-
-            <p class="text-zinc-400 text-lg leading-relaxed mb-10 max-w-3xl mx-auto">
-
-                I’m Ansh Lakkad, a 3rd year Computer Engineering student
-                from Jamnagar, Gujarat, India focused on frontend development,
-                UI/UX design and premium digital experiences.
-
-            </p>
-
-            <div class="flex flex-wrap gap-5 justify-center">
-
-                <!-- Projects Button -->
-                <a href="#projects"
-                    class="px-8 py-4 bg-yellow-400 text-black rounded-full font-bold hover:scale-105 transition duration-300">
-
-                    View Projects
-
-                </a>
-
-                <!-- Download Resume -->
-                <a href="./resume.pdf" download
-                    class="px-8 py-4 border border-yellow-400/30 rounded-full hover:bg-yellow-400/10 transition duration-300">
-
-                    Download Resume
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- About -->
-    <section id="about" class="py-24 px-6 border-t border-white/10">
-
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16">
-
-            <!-- About Left -->
-            <div>
-
-                <p class="text-yellow-400 uppercase mb-4">
-                    About Me
-                </p>
-
-                <h2 class="text-4xl md:text-5xl font-black mb-8">
-                    Computer Engineering Student
-                </h2>
-
-                <p class="text-zinc-400 leading-relaxed mb-8">
-
-                    Passionate about frontend development, UI/UX design,
-                    Python programming and modern web technologies.
-                    I enjoy building creative digital experiences,
-                    futuristic interfaces and responsive websites
-                    with clean user experience and modern design systems.
-
-                </p>
-
-                <div class="border border-white/10 rounded-3xl p-8 bg-zinc-900">
-
-                    <h3 class="text-2xl font-bold mb-4">
-                        B.Tech Computer Engineering
-                    </h3>
-
-                    <p class="text-zinc-400">
-                        Madhuben and Bhanubhai Patel Institute of Technology,
-                        Anand, Gujarat
-                    </p>
-
-                    <p class="text-zinc-500 mt-4">
-                        2023 - 2027 | CGPA 7.20
-                    </p>
-
-                </div>
-
-            </div>
-
-            <!-- Skills -->
-            <div id="skills" class="grid grid-cols-2 gap-5">
-
-                <div class="border border-white/10 rounded-3xl p-8 bg-zinc-900">
-                    <p class="text-yellow-400 text-sm mb-4">Skill</p>
-                    <h3 class="text-2xl font-bold">HTML</h3>
-                </div>
-
-                <div class="border border-white/10 rounded-3xl p-8 bg-zinc-900">
-                    <p class="text-yellow-400 text-sm mb-4">Skill</p>
-                    <h3 class="text-2xl font-bold">CSS</h3>
-                </div>
-
-                <div class="border border-white/10 rounded-3xl p-8 bg-zinc-900">
-                    <p class="text-yellow-400 text-sm mb-4">Skill</p>
-                    <h3 class="text-2xl font-bold">JavaScript</h3>
-                </div>
-
-                <div class="border border-white/10 rounded-3xl p-8 bg-zinc-900">
-                    <p class="text-yellow-400 text-sm mb-4">Skill</p>
-                    <h3 class="text-2xl font-bold">Python</h3>
-                </div>
-
-                <div class="border border-white/10 rounded-3xl p-8 bg-zinc-900">
-                    <p class="text-yellow-400 text-sm mb-4">Skill</p>
-                    <h3 class="text-2xl font-bold">UI/UX Design</h3>
-                </div>
-
-                <div class="border border-white/10 rounded-3xl p-8 bg-zinc-900">
-                    <p class="text-yellow-400 text-sm mb-4">Skill</p>
-                    <h3 class="text-2xl font-bold">Frontend Development</h3>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="py-24 px-6 border-t border-white/10">
-
-        <div class="max-w-7xl mx-auto">
-
-            <h2 class="text-5xl font-black mb-16">
-                Selected Projects
-            </h2>
-
-            <div class="grid lg:grid-cols-2 gap-8">
-
-                <!-- Project 1 -->
-                <div class="border border-white/10 rounded-3xl p-10 bg-zinc-900">
-
-                    <div class="flex flex-wrap gap-3 mb-6">
-
-                        <span
-                            class="px-4 py-2 border border-yellow-400/20 rounded-full text-yellow-400 text-sm">
-                            HTML
-                        </span>
-
-                        <span
-                            class="px-4 py-2 border border-yellow-400/20 rounded-full text-yellow-400 text-sm">
-                            CSS
-                        </span>
-
-                        <span
-                            class="px-4 py-2 border border-yellow-400/20 rounded-full text-yellow-400 text-sm">
-                            JavaScript
-                        </span>
-
-                        <span
-                            class="px-4 py-2 border border-yellow-400/20 rounded-full text-yellow-400 text-sm">
-                            UI/UX
-                        </span>
-
-                    </div>
-
-                    <h3 class="text-3xl font-black mb-6">
-                        Portfolio & UI/UX Design
-                    </h3>
-
-                    <p class="text-zinc-400 leading-relaxed mb-8">
-
-                        Premium frontend portfolio and UI/UX design project
-                        with smooth animations and modern interface design.
-
-                    </p>
-
-                    <a href="https://github.com/ansh0805"
-                        target="_blank"
-                        class="text-yellow-400 hover:underline">
-
-                        Github →
-
-                    </a>
-
-                </div>
-
-                <!-- Project 2 -->
-                <div class="border border-white/10 rounded-3xl p-10 bg-zinc-900">
-
-                    <div class="flex flex-wrap gap-3 mb-6">
-
-                        <span
-                            class="px-4 py-2 border border-yellow-400/20 rounded-full text-yellow-400 text-sm">
-                            Python
-                        </span>
-
-                        <span
-                            class="px-4 py-2 border border-yellow-400/20 rounded-full text-yellow-400 text-sm">
-                            AI/ML
-                        </span>
-
-                        <span
-                            class="px-4 py-2 border border-yellow-400/20 rounded-full text-yellow-400 text-sm">
-                            Career
-                        </span>
-
-                    </div>
-
-                    <h3 class="text-3xl font-black mb-6">
-                        Biotech Career Finder
-                    </h3>
-
-                    <p class="text-zinc-400 leading-relaxed mb-8">
-
-                        A smart biotech career recommendation platform
-                        that helps students discover biotechnology career paths,
-                        future opportunities and skill-based guidance
-                        using modern technologies.
-
-                    </p>
-
-                    <a href="https://github.com/ansh0805"
-                        target="_blank"
-                        class="text-yellow-400 hover:underline">
-
-                        Github →
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- Resume -->
-    <section class="py-24 px-6 border-t border-white/10">
-
-        <div class="max-w-5xl mx-auto text-center">
-
-            <h2 class="text-5xl font-black mb-8">
-                Resume
-            </h2>
-
-            <p class="text-zinc-400 mb-10">
-                View and download my resume directly.
-            </p>
-
-            <div class="mb-10 border border-white/10 rounded-3xl p-10 bg-zinc-900">
-
-                <div class="text-5xl mb-6">
-                    📄
-                </div>
-
-                <h3 class="text-3xl font-bold mb-4">
-                    Resume Ready
-                </h3>
-
-            </div>
-
-            <div class="flex justify-center gap-5 flex-wrap">
-
-                <!-- Download Resume -->
-                <a href="./resume.pdf"
-                    download
-                    class="px-8 py-4 bg-yellow-400 text-black rounded-full font-bold hover:scale-105 transition duration-300">
-
-                    Download Resume
-
-                </a>
-
-                <!-- View Resume -->
-                <a href="./resume.pdf"
-                    target="_blank"
-                    class="px-8 py-4 border border-white/10 rounded-full hover:bg-white/5 transition duration-300">
-
-                    View Resume
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="py-24 px-6 border-t border-white/10">
-
-        <div class="max-w-5xl mx-auto text-center">
-
-            <h2 class="text-5xl font-black mb-10">
-                Contact Me
-            </h2>
-
-            <div class="grid md:grid-cols-3 gap-6">
-
-                <!-- Email -->
-                <div class="border border-white/10 rounded-3xl p-8 bg-zinc-900">
-
-                    <p class="text-yellow-400 mb-4">
-                        Email
-                    </p>
-
-                    <a href="mailto:anshansh0999@gmail.com"
-                        class="text-zinc-300 hover:text-yellow-400">
-
-                        anshansh0999@gmail.com
-
-                    </a>
-
-                </div>
-
-                <!-- Contact -->
-                <div class="border border-white/10 rounded-3xl p-8 bg-zinc-900">
-
-                    <p class="text-yellow-400 mb-4">
-                        Contact
-                    </p>
-
-                    <a href="tel:9898409048"
-                        class="text-zinc-300 hover:text-yellow-400">
-
-                        +91 9898409048
-
-                    </a>
-
-                </div>
-
-                <!-- Github -->
-                <div class="border border-white/10 rounded-3xl p-8 bg-zinc-900">
-
-                    <p class="text-yellow-400 mb-4">
-                        Github
-                    </p>
-
-                    <a href="https://github.com/ansh0805"
-                        target="_blank"
-                        class="text-zinc-300 hover:text-yellow-400">
-
-                        github.com/ansh0805
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- Footer -->
-    <footer class="border-t border-white/10 py-8 text-center text-zinc-500">
-
-        Designed & Developed by Ansh Lakkad
-
-    </footer>
-
+<body>
+<nav><a href="#top">Home</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<header id="top">
+<p>Hello, I am</p>
+<h1>Ansh<br>Lakkad</h1>
+<p>Web Developer, Computer Engineering Student and AI Enthusiast</p>
+<div class="row"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="resume.pdf" download>Download resume</a></div>
+</header>
+<section id="projects">
+<h2>Projects</h2>
+<p>Click a project to see its features.</p><br>
+<div class="cards">
+<details style="--c:#ff8a3d"><summary>Caffeine Corner</summary>
+<p>Full-stack coffee shop ordering website, built during my TEXT2WORLD internship (May 2026). Node.js, Express, MongoDB.</p>
+<ul><li>Menu loaded from the database</li><li>Cart saved in the browser</li><li>Guest checkout with validation</li><li>PIN-protected staff order panel</li><li>Orders synced to Google Sheets</li></ul></details>
+<details style="--c:#ff4d8d"><summary>Fashion Designer Website</summary>
+<p>In progress. Next.js, TypeScript, Tailwind CSS. Planned sections:</p>
+<ul><li>Portfolio gallery</li><li>Lookbook</li><li>Services and testimonials</li><li>Contact form</li><li>Admin panel</li></ul></details>
+<details style="--c:#35d0ff"><summary>Personal Portfolio</summary>
+<p>Responsive portfolio built with HTML, CSS and JavaScript.</p>
+<ul><li>Mobile-first layout</li><li>Smooth scrolling</li><li>Animated sections</li><li>Deployed on Vercel</li></ul></details>
+</div>
+</section>
+<section id="skills">
+<h2>Skills</h2>
+<p>HTML, CSS, JavaScript, AI / ML, Web Development, UI / UX Design</p>
+<p>Tools: Figma, Antigravity, VS Code, Canva</p>
+<p>Strengths: Quick learning, creativity, teamwork, problem solving, analytical thinking, research, adaptability, customer service, written and verbal English</p>
+<p>Learning: LangChain, OpenAI APIs, Hugging Face, NLP</p>
+</section>
+<section id="about">
+<h2>About me</h2>
+<p>B.Tech Computer Engineering, 2023 to 2027 (in progress)<br>Madhuben &amp; Bhanubhai Patel Institute of Technology, Anand, Gujarat</p>
+</section>
+<section id="contact">
+<h2>Let us talk</h2>
+<p>Jamnagar, Gujarat, India</p><br>
+<div class="row">
+<a class="btn main" href="mailto:anshansh0999@gmail.com">anshansh0999@gmail.com</a>
+<a class="btn" href="tel:+919898409048">+91 98984 09048</a>
+<a class="btn" href="https://github.com/ansh0805" target="_blank">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/ansh-lakkad-2939712a7/" target="_blank">LinkedIn</a>
+</div>
+</section>
 </body>
-
 </html>
